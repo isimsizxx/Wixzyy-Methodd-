@@ -163,16 +163,15 @@ with gr.Blocks() as demo:
     download_report = gr.File(label="JSON RAPORU")
     results = gr.JSON(label="DOĞRULAMA SONUÇLARI")
 
-analyze_button.click(
-    fn=run_wixzyy,
-    inputs=video_input,
-    outputs=[
-        preview,
-        download_video,
-        download_report,
-        results
-    ]
-)
+    analyze_button.click(
+        fn=run_wixzyy,
+        inputs=video_input,
+        outputs=[
+            preview,
+            download_video,
+            download_report,
+            results
+        ]
     )
 
 demo.launch(
