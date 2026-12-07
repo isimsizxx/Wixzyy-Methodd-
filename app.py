@@ -132,7 +132,7 @@ def analyze_video(input_file):
 
 def run_wixzyy(video):
     output, report_file, report = analyze_video(video)
-    return output, report_file, report
+    return output, output, report_file, report
 
 
 with gr.Blocks() as demo:
