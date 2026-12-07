@@ -65,8 +65,9 @@ def audio_hashes(path):
 def decode_check(path):
     run_command([
         "ffmpeg", "-v", "error", "-i", path,
-        "-f", "null", "-"
+        "-map", "0:a?", "-f", "null", "-"
     ])
+    return True
     return True
 def analyze_video(input_file):
     if not input_file or not os.path.isfile(input_file):
