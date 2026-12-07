@@ -62,7 +62,12 @@ def audio_hashes(path):
         for p in data.get("packets", [])
     ]
 
-
+def decode_check(path):
+    run_command([
+        "ffmpeg", "-v", "error", "-i", path,
+        "-f", "null", "-"
+    ])
+    return True
 def analyze_video(input_file):
     if not input_file or not os.path.isfile(input_file):
         raise ValueError("Geçerli bir video seç.")
@@ -108,7 +113,9 @@ def analyze_video(input_file):
         "frame_hashes_match": source_frames == output_frames,
         "audio_packet_hashes_match": source_audio == output_audio,
         "frame_count_match": len(source_frames) == len(output_frames),
-        "full_decode_check": True
+        "full_decode_check": (
+    decode_check(input_file) and decode_check(output)
+),
     }
 
     report = {
